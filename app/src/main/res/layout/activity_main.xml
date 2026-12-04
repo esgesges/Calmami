@@ -1,116 +1,158 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
+    android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#B7F00000">
+    android:background="@drawable/bg_gradient_tl">
 
+    <!-- TITLE -->
     <TextView
         android:id="@+id/title"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="100dp"
-        android:text="Battito (BPM)"
-        android:textSize="40sp"
-        android:textStyle="bold"
-        android:textColor="#AA000000"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="40dp"
+        android:text="Frase Motivazionale"
+        android:fontFamily="@font/coiny_cyrillic"
+        android:textSize="30sp"
+        android:textColor="#FFF1E4"
+        android:gravity="center"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="20sp"
+        android:autoSizeMaxTextSize="30sp"
+        android:autoSizeStepGranularity="2sp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- HEART IMAGE -->
+    <ImageView
+        android:id="@+id/heart"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="12dp"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter"
+        android:src="@drawable/tdheart"
+        app:layout_constraintBottom_toTopOf="@id/nextBtn"
+        app:layout_constraintDimensionRatio="1:1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintVertical_bias="0.17000002" />
 
+    <!-- BPM VALUE -->
     <TextView
+        android:id="@+id/bpmVal"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:text="132"
+        android:fontFamily="@font/melt_swashes"
+        android:textColor="@color/black"
+        android:textSize="110sp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="48sp"
+        android:autoSizeMaxTextSize="110sp"
+        android:autoSizeStepGranularity="2sp"
+        app:layout_constraintTop_toTopOf="@id/heart"
+        app:layout_constraintBottom_toBottomOf="@id/heart"
+        app:layout_constraintStart_toStartOf="@id/heart"
+        app:layout_constraintEnd_toEndOf="@id/heart"
+        app:layout_constraintVertical_bias="0.39"/>
+
+    <!-- BPM LABEL -->
+    <TextView
+        android:id="@+id/bpmLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="-30dp"
-        android:text="120"
-        android:textSize="200sp"
-        android:textStyle="bold"
+        android:text="BPM"
+        android:fontFamily="@font/coiny_cyrillic"
         android:textColor="@color/black"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/title"/>
+        android:textSize="26sp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="18sp"
+        android:autoSizeMaxTextSize="30sp"
+        android:autoSizeStepGranularity="2sp"
+        app:layout_constraintTop_toBottomOf="@id/bpmVal"
+        app:layout_constraintStart_toStartOf="@id/heart"
+        app:layout_constraintEnd_toEndOf="@id/heart"/>
 
+    <!-- EXERCISES BUTTON -->
     <FrameLayout
-        android:id="@+id/navBar"
-        android:layout_width="300dp"
-        android:layout_height="70dp"
-        android:layout_marginBottom="30dp"
+        android:id="@+id/nextBtn"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="16dp"
         android:background="@drawable/bg_nav_bar"
         android:elevation="12dp"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/settingsBtn">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:padding="10dp"
-            android:paddingStart="30dp"
-            android:paddingEnd="30dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="40dp"
+            android:layout_marginEnd="8dp"
+            android:layout_gravity="center_vertical|start"
+            android:text="Esercizi"
+            android:fontFamily="@font/coiny_cyrillic"
+            android:textSize="24sp"
+            android:maxLines="1"
+            android:textColor="@color/black"/>
 
-            <ImageButton
-                android:id="@+id/medBtn"
-                android:background="@drawable/nav_buttons"
-                android:layout_width="70dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center"
-                android:layout_marginEnd="15dp"
-                android:insetLeft="0dp"
-                android:insetTop="0dp"
-                android:insetRight="0dp"
-                android:insetBottom="0dp"
-                android:stateListAnimator="@null"
-                android:src="@drawable/meditation_icon"
-                android:scaleType="centerInside"
-                android:textColor="@color/black"
-                android:textSize="15sp"
-                app:cornerRadius="20dp"
-                app:elevation="0dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="40dp"
+            android:layout_gravity="center_vertical|end"
+            android:text="→"
+            android:textSize="36sp"
+            android:textColor="@color/black"/>
 
-            <ImageButton
-                android:id="@+id/bpmBtn"
-                android:background="@drawable/nav_buttons"
-                android:layout_width="70dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center"
-                android:layout_marginEnd="15dp"
-                android:insetLeft="0dp"
-                android:insetTop="0dp"
-                android:insetRight="0dp"
-                android:insetBottom="0dp"
-                android:stateListAnimator="@null"
-                android:src="@drawable/heart"
-                android:scaleType="centerInside"
-                android:textColor="@color/black"
-                android:textSize="15sp"
-                app:cornerRadius="20dp"
-                app:elevation="0dp"
-                app:strokeColor="#FF0055"
-                app:strokeWidth="2dp" />
+    </FrameLayout>
 
-            <ImageButton
-                android:id="@+id/settBtn"
-                android:background="@drawable/nav_buttons"
-                android:layout_width="70dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center"
-                android:insetLeft="0dp"
-                android:insetTop="0dp"
-                android:insetRight="0dp"
-                android:insetBottom="0dp"
-                android:stateListAnimator="@null"
-                android:src="@drawable/settings"
-                android:scaleType="centerInside"
-                android:textColor="@color/black"
-                android:textSize="15sp"
-                app:cornerRadius="20dp"
-                app:elevation="0dp"
-                app:strokeColor="#FF0055"
-                app:strokeWidth="2dp" />
+    <!-- SETTINGS BUTTON -->
+    <FrameLayout
+        android:id="@+id/settingsBtn"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_nav_bar"
+        android:elevation="12dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Impostazioni"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        </LinearLayout>
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:src="@drawable/settings"
+            android:scaleType="fitCenter"
+            android:contentDescription="@null"/>
+
     </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

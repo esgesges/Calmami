@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:oneshot="false">
+
+    <!-- Equalized 2000ms durations paired with 2000ms cross-fades for seamless continuous blending -->
+    <item android:drawable="@drawable/bg_gradient_tl" android:duration="2000" />
+    <item android:drawable="@drawable/bg_gradient_r2l" android:duration="2000" />
+    <item android:drawable="@drawable/bg_gradient_inverted" android:duration="2000" />
+    <item android:drawable="@drawable/bg_gradient_br" android:duration="2000" />
+    <item android:drawable="@drawable/bg_gradient_b2t" android:duration="2000" />
+    <item android:drawable="@drawable/bg_gradient_tr" android:duration="2000" />
+    <item android:drawable="@drawable/bg_gradient_shift" android:duration="2000" />
+    <item android:drawable="@drawable/bg_gradient_bl" android:duration="2000" />
+    <item android:drawable="@drawable/bg_gradient_l2r" android:duration="2000" />
+    <item android:drawable="@drawable/bg_gradient_t2b" android:duration="2000" />
+
+</animation-list>
