@@ -525,7 +525,7 @@ object BleManager {
 
     fun stopSession(): Boolean = sendCommand(byteArrayOf(CMD_STOP.toByte()))
 
-    /** Asks the device to enter WiFi update (OTA) mode. Works only from its main menu. */
+    /** Mostra sul dispositivo le istruzioni di aggiornamento (dal menu principale). L'invio vero e' updateFirmware(). */
     fun enterUpdateMode(): Boolean = sendCommand(byteArrayOf(CMD_OTA.toByte()))
 
     /** Avvia l'esercizio scelto dal dispositivo: 1 = attacco di panico, 2 = attacco d'ansia. */
