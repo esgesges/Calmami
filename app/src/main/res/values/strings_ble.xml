@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Add these to your strings.xml (or keep this file as is) -->
+<resources>
+    <string name="bpm_placeholder">--</string>
+    <string name="ble_tap_to_connect">Device not connected - tap to connect</string>
+    <string name="ble_searching">Searching for the device\u2026</string>
+    <string name="ble_connecting">Connecting\u2026</string>
+    <string name="ble_connected">Connected</string>
+    <string name="ble_permission_denied">Bluetooth permission denied. Enable it in the app settings.</string>
+    <string name="ble_bluetooth_off">Bluetooth is off</string>
+</resources>
