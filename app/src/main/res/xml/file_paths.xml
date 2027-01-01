@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- report PDF da condividere -->
+    <cache-path name="report" path="report/" />
+    <!-- nuova versione dell'app, per l'installatore di Android -->
+    <cache-path name="update" path="update/" />
+</paths>

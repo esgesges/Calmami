@@ -103,7 +103,7 @@ class MainActivity : AppCompatActivity() {
 
         override fun onDeviceConfig(config: BleManager.DeviceConfig) {
             // Recorder ha gia' salvato la scelta fatta sul dispositivo
-            if (mascot.mascot != AppSettings.mascot(this@MainActivity)) showMascot()
+            if (mascot.mascot != AppSettings.mascot(this@MainActivity) || mascot.pixel != AppSettings.pixel(this@MainActivity)) showMascot()
         }
     }
 
@@ -236,7 +236,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showMascot() {
-        mascot.mascot = AppSettings.mascot(this)
+        mascot.mascot = AppSettings.mascot(this); mascot.pixel = AppSettings.pixel(this)
         mascot.scaleX = 0.3f; mascot.scaleY = 0.3f         // entrata in scena
         mascot.animate().scaleX(1f).scaleY(1f).setDuration(500).setInterpolator(OvershootInterpolator()).start()
     }

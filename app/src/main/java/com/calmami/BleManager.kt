@@ -48,7 +48,7 @@ object BleManager {
     val STATUS_UUID: UUID = UUID.fromString("7a1c0002-5b2e-4f6a-9c3d-2e8f1a4b6c01")   // read / notify  [state, technique]
     val COMMAND_UUID: UUID = UUID.fromString("7a1c0003-5b2e-4f6a-9c3d-2e8f1a4b6c01")  // write          [cmd, param]
     val EVENT_UUID: UUID = UUID.fromString("7a1c0004-5b2e-4f6a-9c3d-2e8f1a4b6c01")    // notify  eventi (fine sessione, emergenza, misure live)
-    val CONFIG_UUID: UUID = UUID.fromString("7a1c0005-5b2e-4f6a-9c3d-2e8f1a4b6c01")   // r/w/notify [luminosita 0-4, volume 0-3, tema 0/1, mascotte 0-5]
+    val CONFIG_UUID: UUID = UUID.fromString("7a1c0005-5b2e-4f6a-9c3d-2e8f1a4b6c01")   // r/w/notify [luminosita 0-4, volume 0-3, tema 0/1, codice mascotte, stile 0 liscio/1 pixel]
     // Aggiornamento firmware via BLE (4.3 o successivo): vedi FirmwareUpdater
     private val OTA_SERVICE_UUID: UUID = UUID.fromString("7a1c0010-5b2e-4f6a-9c3d-2e8f1a4b6c01")
     private val OTA_CTRL_UUID: UUID = UUID.fromString("7a1c0011-5b2e-4f6a-9c3d-2e8f1a4b6c01")
@@ -72,8 +72,10 @@ object BleManager {
     /** Impostazioni del dispositivo. luminosita: indice 0-4 (15/30/50/75/100 %), volume: 0-3 (spento/basso/medio/alto). */
     data class DeviceConfig(
         val brightness: Int, val volume: Int, val dark: Boolean,
-        /** Indice della mascotte; -1 se il firmware non la supporta (precedente alla 4.2). */
-        val mascot: Int = -1
+        /** Codice della mascotte (Mascots.id); -1 se il firmware non la supporta (precedente alla 4.2). */
+        val mascot: Int = -1,
+        /** Stile delle mascotte: 0 liscio, 1 pixel; -1 se il firmware non lo supporta (precedente alla 5.8). Scrivendo -1 resta com'e'. */
+        val pixel: Int = -1
     ) {
         companion object {
             val BRIGHTNESS_PERCENT = intArrayOf(15, 30, 50, 75, 100)
@@ -486,11 +488,11 @@ object BleManager {
         forEachListener { it.onDeviceStatus(inSession, technique) }
     }
 
-    // Impostazioni: [luminosita, volume, tema]
+    // Impostazioni: [luminosita, volume, tema, mascotte, stile]
     private fun handleConfig(v: ByteArray) {
         if (v.size < 3) return
         val c = DeviceConfig(v[0].toInt() and 0xFF, v[1].toInt() and 0xFF, v[2].toInt() == 1,
-            if (v.size >= 4) v[3].toInt() and 0xFF else -1)
+            if (v.size >= 4) v[3].toInt() and 0xFF else -1, if (v.size >= 5) v[4].toInt() and 0xFF else -1)
         config = c
         forEachListener { it.onDeviceConfig(c) }
     }
@@ -539,7 +541,11 @@ object BleManager {
         val ch = configChar ?: return false
         if (connState != ConnState.CONNECTED) return false
         val base = byteArrayOf(c.brightness.toByte(), c.volume.toByte(), (if (c.dark) 1 else 0).toByte())
-        writeQueue.addLast(ch to if (c.mascot >= 0) base + c.mascot.toByte() else base)
+        writeQueue.addLast(ch to when {
+            c.mascot < 0 -> base
+            c.pixel < 0 -> base + c.mascot.toByte()
+            else -> base + c.mascot.toByte() + c.pixel.toByte()
+        })
         pumpWrites()
         return true
     }
